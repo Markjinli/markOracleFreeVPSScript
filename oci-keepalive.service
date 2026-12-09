@@ -1,0 +1,19 @@
+[Unit]
+Description=Adaptive scheduled CPU workload with seven-day local history
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=oci-keepalive
+ExecStart=/usr/bin/python3 /usr/local/lib/oci-keepalive/oci_keepalive.py
+Restart=on-failure
+RestartSec=15s
+KillMode=mixed
+TimeoutStopSec=10s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
